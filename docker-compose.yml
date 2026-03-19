@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: telegram_assistant_bot
+    restart: unless-stopped
+    volumes:
+      # MUY IMPORTANTE: Montamos la carpeta local "data" en el contenedor
+      # para asegurar que la base de datos SQLite persista entre reinicios.
+      - ./data:/app/data
+    env_file:
+      - .env
